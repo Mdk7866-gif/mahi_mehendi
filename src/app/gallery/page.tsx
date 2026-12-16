@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, useMemo } from 'react';
-import Image from 'next/image';
+import CloudinaryImage from '@/components/CloudinaryImage';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, ImageIcon } from 'lucide-react';
 import GalleryCardPopUp from '@/components/GalleryCardPopUp';
@@ -29,17 +29,6 @@ const itemVariants = {
   hidden: { opacity: 0, y: 8, scale: 0.99 },
   visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.2 } }
 };
-
-function getOptimizedImageUrl(url: string, width: number) {
-  if (url.includes('cloudinary.com') && url.includes('/upload/')) {
-    const prefix = url.split('/upload/')[0];
-    const rest = url.split('/upload/')[1];
-    if (!/q_auto|f_auto|w_/.test(rest)) {
-      return `${prefix}/upload/w_${width},q_auto:low,f_auto,dpr_auto/${rest}`;
-    }
-  }
-  return url;
-}
 
 export default function Gallery(): React.ReactElement {
   const [images, setImages] = useState<ImageType[]>([]);
@@ -155,8 +144,8 @@ export default function Gallery(): React.ReactElement {
                       <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-amber-100 via-amber-50 to-amber-100" />
                     )}
 
-                    <Image
-                      src={getOptimizedImageUrl(img.url, 400)}
+                    <CloudinaryImage
+                      src={img.url}
                       alt={`${img.category} mehendi`}
                       fill
                       className={`object-cover transition-transform duration-500 group-hover:scale-110 ${loaded[img._id] ? 'opacity-100' : 'opacity-0'}`}

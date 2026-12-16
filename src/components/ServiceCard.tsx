@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import CloudinaryImage from '@/components/CloudinaryImage';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Eye } from 'lucide-react';
 
@@ -58,7 +58,7 @@ export default function ServiceCard({
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.4 }}
         >
-          <Image
+          <CloudinaryImage
             src={image}
             alt={alt}
             fill

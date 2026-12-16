@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
+import CloudinaryImage from '@/components/CloudinaryImage';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Sparkles, Users, Award, Clock, CheckCircle2, ArrowRight, Star, Calendar } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -263,7 +263,7 @@ export default function HomePage(): React.ReactElement {
             }}
             className="absolute inset-0"
           >
-            <Image
+            <CloudinaryImage
               src={currentBg.image}
               alt={currentBg.title}
               fill
@@ -421,7 +421,7 @@ export default function HomePage(): React.ReactElement {
                   className="relative aspect-[4/3] overflow-hidden cursor-pointer bg-gradient-to-br from-amber-50 to-orange-50"
                   onClick={() => openImageModal(service.image)}
                 >
-                  <Image
+                  <CloudinaryImage
                     src={service.image}
                     alt={service.alt}
                     fill
@@ -582,7 +582,7 @@ export default function HomePage(): React.ReactElement {
                 className="group relative aspect-square rounded-2xl overflow-hidden shadow-lg cursor-pointer"
                 onClick={() => openImageModal(bg.image)}
               >
-                <Image
+                <CloudinaryImage
                   src={bg.image}
                   alt={bg.title}
                   fill
@@ -727,7 +727,7 @@ export default function HomePage(): React.ReactElement {
               role="presentation"
               style={{ transition: 'transform 0.05s linear' }}
             >
-              <Image
+              <CloudinaryImage
                 src={modalSrc}
                 alt="preview"
                 width={1200}

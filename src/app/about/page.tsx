@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
+import CloudinaryImage from '@/components/CloudinaryImage';
 import React from 'react';
 import { Sparkles, Users, Award, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -148,7 +148,7 @@ export default function AboutPage(): React.ReactElement {
                   style={{ width: '100%', maxWidth: 520 }}
                 >
                   {/* Next.js Image: responsive, optimized */}
-                  <Image
+                  <CloudinaryImage
                     src="https://res.cloudinary.com/ddya4o2yl/image/upload/v1763397084/bridal_mehendi_b5jpzc.webp"
                     alt="Mahi, the artist behind Mahi Mehendi"
                     width={800}

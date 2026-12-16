@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import CloudinaryImage from '@/components/CloudinaryImage';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import GalleryCardPopUp from '@/components/GalleryCardPopUp';
@@ -385,7 +385,7 @@ export default function Admin(): React.ReactElement {
               </div>
               {uploadPreview && (
                 <div className="mt-2 w-28 h-20 rounded-md overflow-hidden border border-amber-100 relative">
-                  <Image src={uploadPreview} alt="preview" fill className="object-cover" sizes="112px" unoptimized />
+                  <CloudinaryImage src={uploadPreview} alt="preview" fill className="object-cover" sizes="112px" unoptimized />
                 </div>
               )}
             </div>
@@ -446,7 +446,7 @@ export default function Admin(): React.ReactElement {
             {filteredImages.map(img => (
               <motion.div key={img._id} className="group bg-white/95 rounded-2xl shadow-sm border border-amber-200 overflow-hidden cursor-pointer" whileHover={{ scale: 1.02 }}>
                 <div className="relative h-44 sm:h-40" onClick={() => setSelectedImage(img)}>
-                  <Image src={img.url} alt="mehendi" fill className="object-cover" sizes="(max-width: 640px) 100vw, 33vw" loading="lazy" quality={75} />
+                  <CloudinaryImage src={img.url} alt="mehendi" fill className="object-cover" sizes="(max-width: 640px) 100vw, 33vw" loading="lazy" quality={75} />
                 </div>
 
                 <div className="p-3 flex items-center justify-between bg-amber-50">
@@ -474,7 +474,7 @@ export default function Admin(): React.ReactElement {
                 <div className="mt-3">
                   {images.find(i => i._id === confirmDeleteId) && (
                     <div className="w-full h-36 rounded-md overflow-hidden border border-amber-100 relative">
-                      <Image src={images.find(i => i._id === confirmDeleteId)!.url} alt="to delete" fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
+                      <CloudinaryImage src={images.find(i => i._id === confirmDeleteId)!.url} alt="to delete" fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
                     </div>
                   )}
                 </div>
@@ -500,7 +500,7 @@ export default function Admin(): React.ReactElement {
 
                 <div className="mt-4 overflow-auto">
                   <div className="w-full h-56 relative rounded-lg overflow-hidden border border-amber-100">
-                    <Image src={editPreview ?? editingImage.url} alt="editing" fill className="object-cover" sizes="(max-width: 640px) 100vw, 420px" unoptimized={!!editPreview} />
+                    <CloudinaryImage src={editPreview ?? editingImage.url} alt="editing" fill className="object-cover" sizes="(max-width: 640px) 100vw, 420px" unoptimized={!!editPreview} />
                   </div>
 
                   <div className="mt-4 grid grid-cols-1 gap-3">

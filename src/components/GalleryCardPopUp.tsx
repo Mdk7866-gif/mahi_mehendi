@@ -1,7 +1,7 @@
 // src/components/GalleryCardPopUp.tsx
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import CloudinaryImage from '@/components/CloudinaryImage';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ZoomIn, ZoomOut, Maximize2 } from 'lucide-react';
 
@@ -15,27 +15,6 @@ interface ImageType {
 interface GalleryCardPopUpProps {
   selectedImage: ImageType | null;
   onClose: () => void;
-}
-
-// Helper function to get optimized Cloudinary image URL
-function getOptimizedImageUrl(url: string, width: number): string {
-  if (url.includes('cloudinary.com')) {
-    if (url.includes('/upload/')) {
-      const uploadIndex = url.indexOf('/upload/');
-      const afterUpload = url.substring(uploadIndex + 8);
-      const hasTransformations = /^[vcwqfl]/i.test(afterUpload);
-      
-      if (!hasTransformations) {
-        // Use optimized settings for modal view - higher quality but still optimized
-        return url.replace('/upload/', `/upload/w_${width},q_auto:best,f_auto,dpr_auto/`);
-      } else {
-        if (!url.includes('q_auto') && !url.includes('q_')) {
-          return url.replace('/upload/', `/upload/q_auto:best,f_auto/`);
-        }
-      }
-    }
-  }
-  return url;
 }
 
 export default function GalleryCardPopUp({ selectedImage, onClose }: GalleryCardPopUpProps) {
@@ -328,8 +307,8 @@ export default function GalleryCardPopUp({ selectedImage, onClose }: GalleryCard
                     willChange: 'transform',
                   }}
                 >
-                  <Image
-                    src={getOptimizedImageUrl(selectedImage.url, 1920)}
+                  <CloudinaryImage
+                    src={selectedImage.url}
                     alt={`${categoryLabels[selectedImage.category]} Mehendi Design`}
                     fill
                     className="object-contain p-2 sm:p-4 md:p-8 select-none"
