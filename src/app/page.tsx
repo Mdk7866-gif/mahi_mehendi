@@ -268,8 +268,7 @@ export default function HomePage(): React.ReactElement {
               alt={currentBg.title}
               fill
               className="object-cover"
-              priority={currentBgIndex === 0}
-              quality={85}
+              preload={currentBgIndex === 0}
               loading={currentBgIndex === 0 ? undefined : 'lazy'}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/50 to-black/70" />
@@ -426,9 +425,8 @@ export default function HomePage(): React.ReactElement {
                     alt={service.alt}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     loading="lazy"
-                    quality={80}
+                    thumbnail
                   />
                   
                   {/* Overlay */}
@@ -587,9 +585,8 @@ export default function HomePage(): React.ReactElement {
                   alt={bg.title}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   loading="lazy"
-                  quality={75}
+                  thumbnail
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">

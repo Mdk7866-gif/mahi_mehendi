@@ -312,9 +312,7 @@ export default function GalleryCardPopUp({ selectedImage, onClose }: GalleryCard
                     alt={`${categoryLabels[selectedImage.category]} Mehendi Design`}
                     fill
                     className="object-contain p-2 sm:p-4 md:p-8 select-none"
-                    priority
-                    sizes="95vw"
-                    quality={85}
+                    loading="eager"
                     style={{ pointerEvents: 'none' }}
                   />
                 </motion.div>

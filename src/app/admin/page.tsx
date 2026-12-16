@@ -29,7 +29,7 @@ export default function Admin(): React.ReactElement {
   const [images, setImages] = useState<ImageType[]>([]);
   const [loadingImages, setLoadingImages] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<Category>('bridal');
-  const [filteredImages, setFilteredImages] = useState<ImageType[]>([]);
+  const filteredImages = images.filter(image => image.category === selectedCategory);
   const [selectedImage, setSelectedImage] = useState<ImageType | null>(null);
 
   // upload form
@@ -51,7 +51,8 @@ export default function Admin(): React.ReactElement {
   // messages/progress
   const [message, setMessage] = useState('');
   const [progressState, setProgressState] = useState<{ status: 'idle' | 'loading' | 'success' | 'error'; text: string }>({ status: 'idle', text: '' });
-  const [progressValue, setProgressValue] = useState(0);
+  const [loadingProgress, setLoadingProgress] = useState(16);
+  const progressValue = progressState.status === 'loading' ? loadingProgress : 100;
 
   // ===== session verify =====
   useEffect(() => {
@@ -75,6 +76,7 @@ export default function Admin(): React.ReactElement {
     const controller = new AbortController();
 
     const fetchImages = async () => {
+      setLoadingProgress(16);
       setProgressState({ status: 'loading', text: 'Loading gallery...' });
       setLoadingImages(true);
       try {
@@ -96,27 +98,17 @@ export default function Admin(): React.ReactElement {
     return () => controller.abort();
   }, [isAuthenticated]);
 
-  // update filtered list when images or selectedCategory changes
-  useEffect(() => {
-    setFilteredImages(images.filter(i => i.category === selectedCategory));
-  }, [images, selectedCategory]);
-
   // progress animation (keeps your existing logic - incremental fill)
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | undefined;
     let timeout: ReturnType<typeof setTimeout> | undefined;
 
     if (progressState.status === 'loading') {
-      setProgressValue(16);
-      interval = setInterval(() => setProgressValue(prev => Math.min(86, prev + Math.random() * 9)), 360);
+      interval = setInterval(() => setLoadingProgress(prev => Math.min(86, prev + Math.random() * 9)), 360);
     } else if (progressState.status === 'success' || progressState.status === 'error') {
-      setProgressValue(100);
       timeout = setTimeout(() => {
-        setProgressValue(0);
         setProgressState({ status: 'idle', text: '' });
       }, 1400);
-    } else {
-      setProgressValue(0);
     }
 
     return () => { if (interval) clearInterval(interval); if (timeout) clearTimeout(timeout); };
@@ -162,6 +154,7 @@ export default function Admin(): React.ReactElement {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setUploading(true);
+    setLoadingProgress(16);
     setProgressState({ status: 'loading', text: 'Uploading photo...' });
     setMessage('');
 
@@ -227,6 +220,7 @@ export default function Admin(): React.ReactElement {
     if (payload?.file) form.append('image', payload.file);
 
     setSavingEdit(true);
+    setLoadingProgress(16);
     setProgressState({ status: 'loading', text: 'Saving changes...' });
     setMessage('');
     try {
@@ -253,6 +247,7 @@ export default function Admin(): React.ReactElement {
   const confirmDelete = (id: string) => setConfirmDeleteId(id);
   const performDelete = async (id: string) => {
     setDeleting(true);
+    setLoadingProgress(16);
     setProgressState({ status: 'loading', text: 'Deleting photo...' });
     setMessage('');
     try {
@@ -385,7 +380,7 @@ export default function Admin(): React.ReactElement {
               </div>
               {uploadPreview && (
                 <div className="mt-2 w-28 h-20 rounded-md overflow-hidden border border-amber-100 relative">
-                  <CloudinaryImage src={uploadPreview} alt="preview" fill className="object-cover" sizes="112px" unoptimized />
+                  <CloudinaryImage src={uploadPreview} alt="preview" fill className="object-cover" />
                 </div>
               )}
             </div>
@@ -446,7 +441,7 @@ export default function Admin(): React.ReactElement {
             {filteredImages.map(img => (
               <motion.div key={img._id} className="group bg-white/95 rounded-2xl shadow-sm border border-amber-200 overflow-hidden cursor-pointer" whileHover={{ scale: 1.02 }}>
                 <div className="relative h-44 sm:h-40" onClick={() => setSelectedImage(img)}>
-                  <CloudinaryImage src={img.url} alt="mehendi" fill className="object-cover" sizes="(max-width: 640px) 100vw, 33vw" loading="lazy" quality={75} />
+                  <CloudinaryImage src={img.url} alt="mehendi" fill className="object-cover" loading="lazy" thumbnail />
                 </div>
 
                 <div className="p-3 flex items-center justify-between bg-amber-50">
@@ -474,7 +469,7 @@ export default function Admin(): React.ReactElement {
                 <div className="mt-3">
                   {images.find(i => i._id === confirmDeleteId) && (
                     <div className="w-full h-36 rounded-md overflow-hidden border border-amber-100 relative">
-                      <CloudinaryImage src={images.find(i => i._id === confirmDeleteId)!.url} alt="to delete" fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
+                      <CloudinaryImage src={images.find(i => i._id === confirmDeleteId)!.url} alt="to delete" fill className="object-cover" thumbnail />
                     </div>
                   )}
                 </div>
@@ -500,7 +495,7 @@ export default function Admin(): React.ReactElement {
 
                 <div className="mt-4 overflow-auto">
                   <div className="w-full h-56 relative rounded-lg overflow-hidden border border-amber-100">
-                    <CloudinaryImage src={editPreview ?? editingImage.url} alt="editing" fill className="object-cover" sizes="(max-width: 640px) 100vw, 420px" unoptimized={!!editPreview} />
+                    <CloudinaryImage src={editPreview ?? editingImage.url} alt="editing" fill className="object-cover" />
                   </div>
 
                   <div className="mt-4 grid grid-cols-1 gap-3">

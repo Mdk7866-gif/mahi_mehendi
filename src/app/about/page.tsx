@@ -147,16 +147,13 @@ export default function AboutPage(): React.ReactElement {
                   transition={{ duration: 0.3 }}
                   style={{ width: '100%', maxWidth: 520 }}
                 >
-                  {/* Next.js Image: responsive, optimized */}
                   <CloudinaryImage
                     src="https://res.cloudinary.com/ddya4o2yl/image/upload/v1763397084/bridal_mehendi_b5jpzc.webp"
                     alt="Mahi, the artist behind Mahi Mehendi"
                     width={800}
                     height={800}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 520px"
                     style={{ objectFit: 'cover', width: '100%', height: '100%', aspectRatio: '1/1' }}
                     loading="lazy"
-                    quality={80}
                   />
                 </motion.div>
               </div>

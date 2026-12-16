@@ -14,7 +14,6 @@ type ContactForm = {
 };
 
 export default function Contact(): React.ReactElement {
-  const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState<ContactForm>({
     name: '',
     emailOrPhone: '',
@@ -29,11 +28,6 @@ export default function Contact(): React.ReactElement {
   const [showModal, setShowModal] = useState(false);
 
   const okButtonRef = useRef<HTMLButtonElement | null>(null);
-
-  useEffect(() => {
-    // Remove artificial delay - load immediately
-    setLoading(false);
-  }, []);
 
   // auto-dismiss modal after 4s when it opens
   useEffect(() => {
@@ -85,20 +79,6 @@ export default function Contact(): React.ReactElement {
       setSubmitting(false);
     }
   };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen mt-16 flex items-center justify-center bg-gradient-to-br from-amber-100 via-orange-50 to-rose-100">
-        <div className="text-center">
-          <div className="relative w-20 h-20 mx-auto">
-            <div className="animate-spin rounded-full h-20 w-20 border-b-4 border-amber-600 mx-auto" />
-            <Sparkles className="absolute inset-0 m-auto text-amber-600 animate-pulse" size={28} />
-          </div>
-          <p className="mt-4 text-amber-800 font-medium">Preparing contact form…</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <>

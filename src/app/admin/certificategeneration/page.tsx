@@ -19,7 +19,10 @@ export default function CertificateGeneration() {
     status: 'idle',
     text: '',
   });
-  const [progressValue, setProgressValue] = useState(0);
+  const [workingProgress, setWorkingProgress] = useState(0);
+  const progressValue = progressState.status === 'success' || progressState.status === 'error'
+    ? 100
+    : workingProgress;
 
   const handlePhotoChange = (file: File | null) => {
     if (photoPreview) {
@@ -40,18 +43,13 @@ export default function CertificateGeneration() {
 
     if (progressState.status === 'uploading' || progressState.status === 'generating') {
       const cap = progressState.status === 'uploading' ? 60 : 90;
-      setProgressValue(progressState.status === 'uploading' ? 15 : 60);
       interval = setInterval(() => {
-        setProgressValue((prev) => (prev >= cap ? cap : prev + Math.random() * 8));
+        setWorkingProgress((prev) => Math.min(cap, prev + Math.random() * 8));
       }, 350);
     } else if (progressState.status === 'success' || progressState.status === 'error') {
-      setProgressValue(100);
       timeout = setTimeout(() => {
         setProgressState({ status: 'idle', text: '' });
-        setProgressValue(0);
       }, 1500);
-    } else {
-      setProgressValue(0);
     }
 
     return () => {
@@ -75,6 +73,7 @@ export default function CertificateGeneration() {
     setGenerating(true);
     setStatus(null);
     setStatusMessage('');
+    setWorkingProgress(15);
     setProgressState({ status: 'uploading', text: 'Uploading learner photo…' });
 
     try {
@@ -89,6 +88,7 @@ export default function CertificateGeneration() {
         body: formData,
       });
 
+      setWorkingProgress(60);
       setProgressState({ status: 'generating', text: 'Designing PDF certificate…' });
 
       if (!res.ok) {

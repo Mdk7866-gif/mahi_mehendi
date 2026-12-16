@@ -149,9 +149,8 @@ export default function Gallery(): React.ReactElement {
                       alt={`${img.category} mehendi`}
                       fill
                       className={`object-cover transition-transform duration-500 group-hover:scale-110 ${loaded[img._id] ? 'opacity-100' : 'opacity-0'}`}
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       loading="lazy"
-                      quality={75}
+                      thumbnail
                       onLoad={() => setLoaded(prev => ({ ...prev, [img._id]: true }))}
                     />
                   </div>
